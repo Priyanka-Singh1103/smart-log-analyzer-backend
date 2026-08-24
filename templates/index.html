@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Log Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🔍
+            <span>LogGuard</span>
+        </div>
+
+        <p class="subtitle">
+            Smart Log Analyzer
+        </p>
+
+        <nav>
+
+            <a class="active">
+                📊 Dashboard
+            </a>
+
+            <a>
+                📋 All Logs
+            </a>
+
+            <a>
+                🚨 Anomalies
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div>
+                <span class="status-dot"></span>
+                System Online
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Security Dashboard</h1>
+
+                <p>
+                    Monitor system logs and detect unusual activity
+                </p>
+
+            </div>
+
+            <div class="upload-area">
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".csv"
+                >
+
+                <button onclick="uploadLogs()">
+                    ⬆ Upload & Analyze
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- MESSAGE -->
+
+        <div id="uploadMessage"></div>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    📋
+                </div>
+
+                <div>
+
+                    <p>Total Logs</p>
+
+                    <h2 id="total">0</h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    ✓
+                </div>
+
+                <div>
+
+                    <p>Normal</p>
+
+                    <h2 id="normal">0</h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card danger-card">
+
+                <div class="stat-icon red">
+                    ⚠
+                </div>
+
+                <div>
+
+                    <p>Anomalies</p>
+
+                    <h2 id="anomalies">0</h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    🚨
+                </div>
+
+                <div>
+
+                    <p>Critical</p>
+
+                    <h2 id="critical">0</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOG TABLE -->
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <h2>Log Activity</h2>
+
+                    <p>
+                        Recent system events and detected anomalies
+                    </p>
+
+                </div>
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="search"
+                        placeholder="🔍 Search logs..."
+                        onkeyup="filterLogs()"
+                    >
+
+                    <select
+                        id="filter"
+                        onchange="filterLogs()"
+                    >
+
+                        <option value="all">
+                            All Logs
+                        </option>
+
+                        <option value="anomaly">
+                            Anomalies
+                        </option>
+
+                        <option value="normal">
+                            Normal
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Timestamp</th>
+
+                            <th>Source</th>
+
+                            <th>Event</th>
+
+                            <th>Status</th>
+
+                            <th>Severity</th>
+
+                            <th>Score</th>
+
+                            <th>Result</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="logTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- DETAILS MODAL -->
+
+<div id="modal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close"
+            onclick="closeModal()">
+
+            ×
+
+        </button>
+
+        <div id="details"></div>
+
+    </div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+</body>
+
+</html>
